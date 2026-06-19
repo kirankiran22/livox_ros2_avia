@@ -85,7 +85,9 @@ uint64_t GetStoragePacketTimestamp(StoragePacket *packet, uint8_t data_src) {
       return timestamp.stamp;
     }
   } else if (raw_packet->timestamp_type == kTimestampTypeNoSync) {
-    return timestamp.stamp;
+    struct timespec t;
+    clock_gettime(CLOCK_REALTIME, &t);
+    return (uint64_t)t.tv_sec * 1000000000ULL + (uint64_t)t.tv_nsec;
   } else if (raw_packet->timestamp_type == kTimestampTypePtp) {
     return timestamp.stamp;
   } else if (raw_packet->timestamp_type == kTimestampTypePpsGps) {
